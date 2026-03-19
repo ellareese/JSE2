@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="sgrade"></p>
+    <p id="fgrade"></p>
+    <p id="ID"></p>
+    <p id="fare"></p>
+    <p id="quiz"></p>
+    <p id="promo"></p>
+    <p id="fullName"></p>
+
+    <script>
+        let sgrade = prompt("Enter your grade (A, B, C, D, or F):");
+        let sfgrade = sgrade.toUpperCase();
+
+        switch (sfgrade) {
+            case "A":
+            case "B":
+                alert("Excellent");
+                break;
+            case "C":
+                alert("You Passed");
+                break;
+            case "D":
+                alert("Needs Improvement");
+                break;
+            case "F":
+                alert("Failed!");
+                break;
+            default:
+                alert("Please input a valid grade");
+        }
+
+        let fgrade = prompt("Enter your grade (A, B, C, D, or F):");
+        let ffgrade = fgrade.toUpperCase();
+
+        if (ffgrade == "A" || ffgrade == "B"){
+            alert("Excellent");
+        }
+
+        else if (ffgrade == "C"){
+            alert("You Passed");
+        }
+
+        else if (ffgrade == "D"){
+            alert("Needs Improvement");
+        }
+
+        else if (ffgrade == "F"){
+            alert("Failed");
+        }
+
+        else {
+            alert("Please input a valid grade");
+        }
+
+        var answer = prompt("Are you wearing your school ID?(yes or no)").toLowerCase();
+
+        switch (answer){
+            case "yes":
+                ID.innerHTML = "Welcome to the Event!";
+                break;
+            default:
+                ID.innerHTML = "Please show your I.D";
+        }
+
+        var student = prompt("Are you a student? (yes or no)").toLowerCase();
+        var senior = prompt("Are you a senior citizen? (yes or no)").toLowerCase();
+
+        switch (true) {
+            case (student === "yes" || senior === "yes"):
+                fare.innerHTML = "Discounted Fare!";
+                break;
+            default:
+                fare.innerHTML = "Regular Fare!";
+        }
+
+        var quizScore = prompt("Enter Score: ");
+
+        switch (true) {
+            case (quizScore >= 90):
+                quiz.innerHTML = "Excellent!";
+                break;
+            case (quizScore >= 75):
+                quiz.innerHTML = "Very Good!";
+                break;
+            case (quizScore >= 60):
+                quiz.innerHTML = "You Passed!";
+                break;
+            case (quizScore > 100 || quizScore < 0):
+                quiz.innerHTML = "Invalid Score, please try again!";
+                break;
+            default:
+                quiz.innerHTML = "You Failed!";
+        }
+
+        var fname = prompt("Enter your full name: ").toLowerCase();
+        var vowels = 0;
+
+        for (let i = 0; i < fname.length; i++) {
+            
+            let letter = fname[i];
+
+            switch (letter) {
+                case "a":
+                case "e":
+                case "i":
+                case "o":
+                case "u":
+                    vowels++;
+                    break;
+            }
+        }
+
+        fullName.innerHTML = "Your name contains " + vowels + " vowels.";
+    </script>
+</body>
+</html>
